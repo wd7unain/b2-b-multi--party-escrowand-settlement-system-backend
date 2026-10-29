@@ -1,5 +1,7 @@
 package com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Controller;
 
+import com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Domain.DealStatus;
+import com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Domain.EscrowDeal;
 import com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Domain.SettlementDesk;
 import com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Service.SettlementDeskService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -7,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -41,7 +44,7 @@ public class SettlementDeskController {
         else
             return new ResponseEntity<>( returnedMessage,HttpStatus.NOT_FOUND);
     }
-
+    
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<?> delete(@PathVariable UUID id){
         String returnedMessage =settlementDeskService.delete(id);

@@ -48,4 +48,8 @@ public class BuyerService {
         else
             return "The buyer with that id does not exist";
     }
+
+    public List<Buyer>findByCompanyName(String companyName){
+        return buyerRepo.findByCompanyNameIgnoreCaseOrderByContactPersonAsc(companyName);
+    }
 }

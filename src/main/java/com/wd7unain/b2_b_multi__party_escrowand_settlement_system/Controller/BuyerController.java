@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -49,6 +50,11 @@ public class BuyerController {
             return new ResponseEntity<>(returnedMessage,HttpStatus.OK);
         else
             return new ResponseEntity<>( returnedMessage,HttpStatus.NOT_FOUND);
+    }
+
+    @GetMapping("/by-company")
+    public ResponseEntity<List<Buyer>> findByCompanyName(@RequestParam String companyName){
+        return new ResponseEntity<>(buyerService.findByCompanyName(companyName),HttpStatus.OK);
     }
     
 }

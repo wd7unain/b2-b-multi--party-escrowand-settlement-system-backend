@@ -1,10 +1,12 @@
 package com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Service;
 
+import com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Domain.DealStatus;
 import com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Domain.EscrowDeal;
 import com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Repository.EscrowDealRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -47,5 +49,13 @@ public class EscrowDealService {
         }
         else
             return "The escrow deal with that id does not exist";
+    }
+
+    public List<EscrowDeal> getByStatus(DealStatus status){
+        return escrowDealRepo.findByStatusOrderByDealDateAsc(status);
+    }
+
+    public List<EscrowDeal> getBetweenDates(LocalDate start, LocalDate end){
+        return escrowDealRepo.findByDealDateBetweenOrderByDealDateAsc(start,end);
     }
 }
