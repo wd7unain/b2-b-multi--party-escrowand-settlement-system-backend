@@ -15,6 +15,7 @@ public class BuyerService {
     @Autowired
     private BuyerRepository buyerRepo;
 
+    public static final String BUYER_NOT_EXIST = "The buyer with that id does not exist";
     public String save(Buyer buyer){
         buyerRepo.save(buyer);
         return "Buyer saved successfully";
@@ -38,7 +39,7 @@ public class BuyerService {
             buyerRepo.save(existBuyer);
             return "Buyer updated successfully";
         }
-            return "The buyer with that id does not exist";
+            return BUYER_NOT_EXIST;
     }
 
     public String delete (UUID id){
@@ -47,7 +48,7 @@ public class BuyerService {
             return "Buyer deleted successfully";
         }
         else
-            return "The buyer with that id does not exist";
+            return BUYER_NOT_EXIST;
     }
 
     public List<Buyer>findByCompanyName(String companyName){

@@ -36,25 +36,25 @@ public class BuyerController {
         if (buyerService.findById(id).isPresent())
             return new ResponseEntity<>(buyerService.findById(id),HttpStatus.OK);
         else
-            return new ResponseEntity<>("The buyer with that id does not exist" ,HttpStatus.NOT_FOUND);
+            return new ResponseEntity<>(BuyerService.BUYER_NOT_EXIST ,HttpStatus.NOT_FOUND);
     }
 
     @PutMapping("/update/{id}")
     public ResponseEntity<?> update(@PathVariable UUID id , @RequestBody Buyer buyer){
         String returnedMessage =buyerService.update(id , buyer);
-        if (returnedMessage.equals("Buyer updated successfully"))
-            return new ResponseEntity<>( returnedMessage,HttpStatus.OK);
-        else
+        if (returnedMessage.equals(BuyerService.BUYER_NOT_EXIST))
             return new ResponseEntity<>( returnedMessage,HttpStatus.NOT_FOUND);
+        else
+            return new ResponseEntity<>( returnedMessage,HttpStatus.OK);
     }
 
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<?> delete(@PathVariable UUID id){
         String returnedMessage =buyerService.delete(id);
-        if (returnedMessage.equals("Buyer deleted successfully"))
-            return new ResponseEntity<>(returnedMessage,HttpStatus.OK);
+        if (returnedMessage.equals(BuyerService.BUYER_NOT_EXIST))
+            return new ResponseEntity<>(returnedMessage,HttpStatus.NOT_FOUND);
         else
-            return new ResponseEntity<>( returnedMessage,HttpStatus.NOT_FOUND);
+            return new ResponseEntity<>( returnedMessage,HttpStatus.OK);
     }
 
     @GetMapping("/by-company-name")
@@ -67,7 +67,7 @@ public class BuyerController {
         if(escrowAgentService.findById(id).isPresent())
             return new ResponseEntity<>(buyerService.getAgentBuyers(id),HttpStatus.OK);
         else
-            return new ResponseEntity<>("The escrow agent with that id does not exist",HttpStatus.NOT_FOUND);
+            return new ResponseEntity<>(BuyerService.BUYER_NOT_EXIST,HttpStatus.NOT_FOUND);
     }
     
 }

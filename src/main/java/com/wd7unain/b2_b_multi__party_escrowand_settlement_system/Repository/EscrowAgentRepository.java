@@ -14,4 +14,5 @@ public interface EscrowAgentRepository extends JpaRepository<EscrowAgent, UUID> 
     @Query("select a from EscrowAgent a join a.currencies c where lower(c.name) = lower (:name)")
     List<EscrowAgent> findByCurrency(@Param("name") String currency);
 
+    boolean existsBySettlementDesk_DeskNumber(int settlementDeskDeskNumber);
 }

@@ -15,6 +15,8 @@ public class SettlementDeskService {
    @Autowired
     private SettlementDeskRepository settlementDeskRepo;
 
+   public static final String DESK_NOT_EXIST="The settlement Desk with that id does not exist";
+
    public String save(SettlementDesk settlementDesk){
        settlementDeskRepo.save(settlementDesk);
        return "Settlement desk saved successfully";
@@ -36,7 +38,7 @@ public class SettlementDeskService {
            settlementDeskRepo.save(existSettlementDesk);
            return "Settlement desk updated successfully";
        }
-       return "The settlement desk with that id does not exist";
+       return DESK_NOT_EXIST;
    }
 
    public String delete (UUID id){
@@ -45,7 +47,7 @@ public class SettlementDeskService {
            return "Settlement desk deleted successfully";
        }
        else
-           return "The settlement Desk with that id does not exist";
+           return DESK_NOT_EXIST;
    }
 
    public List<SettlementDesk> freeDesks(){

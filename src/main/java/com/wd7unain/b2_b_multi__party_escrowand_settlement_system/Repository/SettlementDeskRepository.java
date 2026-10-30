@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Repository
@@ -14,6 +15,8 @@ public interface SettlementDeskRepository extends JpaRepository<SettlementDesk, 
     @Query("select sd from SettlementDesk sd where  not exists  " +
             "(select ea from EscrowAgent ea where ea.settlementDesk = sd ) order by sd.deskNumber")
     List<SettlementDesk> findFreeDesk();
+    
+    Optional<SettlementDesk> findByDeskNumber(int deskNumber);
 
 
 }

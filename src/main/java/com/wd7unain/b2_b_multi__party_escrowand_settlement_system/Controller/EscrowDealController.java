@@ -20,7 +20,14 @@ public class EscrowDealController {
 
     @PostMapping("/save")
     public ResponseEntity<?> save(@RequestBody EscrowDeal escrowDeal) {
-        return new ResponseEntity<>(escrowDealService.save(escrowDeal), HttpStatus.CREATED);
+        String retunedMessage =escrowDealService.save(escrowDeal);
+        if(retunedMessage.equals(EscrowDealService.pastMessage))
+            return new ResponseEntity<>(retunedMessage,HttpStatus.BAD_REQUEST);
+
+        if (retunedMessage.equals(EscrowDealService.agentNotAvailable))
+            return new ResponseEntity<>(retunedMessage,HttpStatus.CONFLICT);
+
+        return new ResponseEntity<>(retunedMessage, HttpStatus.CREATED);
     }
 
     @GetMapping("/all")
@@ -33,35 +40,48 @@ public class EscrowDealController {
         if (escrowDealService.findById(id).isPresent())
             return new ResponseEntity<>(escrowDealService.findById(id), HttpStatus.OK);
         else
-            return new ResponseEntity<>("The escrow deal with that id does not exist", HttpStatus.NOT_FOUND);
+            return new ResponseEntity<>(EscrowDealService.notExistMessage, HttpStatus.NOT_FOUND);
     }
 
     @PutMapping("/update/{id}")
     public ResponseEntity<?> update(@PathVariable UUID id, @RequestBody EscrowDeal escrowDeal) {
         String returnedMessage = escrowDealService.update(id, escrowDeal);
-        if (returnedMessage.equals("Escrow deal updated successfully"))
-            return new ResponseEntity<>(returnedMessage, HttpStatus.OK);
-        else
+        if (returnedMessage.equals(EscrowDealService.notExistMessage))
             return new ResponseEntity<>(returnedMessage, HttpStatus.NOT_FOUND);
+        else
+            return new ResponseEntity<>(returnedMessage, HttpStatus.OK);
     }
 
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<?> delete(@PathVariable UUID id) {
         String returnedMessage = escrowDealService.delete(id);
-        if (returnedMessage.equals("Escrow deal deleted successfully"))
-            return new ResponseEntity<>(returnedMessage, HttpStatus.OK);
-        else
+        if (returnedMessage.equals(EscrowDealService.notExistMessage))
             return new ResponseEntity<>(returnedMessage, HttpStatus.NOT_FOUND);
+        else
+            return new ResponseEntity<>(returnedMessage, HttpStatus.OK);
     }
 
     @GetMapping("/by-status")
     public ResponseEntity<List<EscrowDeal>> getByStatus(@RequestParam DealStatus status) {
         return new ResponseEntity<>(escrowDealService.getByStatus(status), HttpStatus.OK);
-    } // return 400 BAD REQUEST wehn the status is invalid! | figured: spring tried to convert the invalid to enum
+    }
+    // return 400 BAD REQUEST wehn the status is invalid! | figured: spring tried to convert the invalid to enum
     // and right then it throw methodtypemismach exception all this happen before calling the method
 
     @GetMapping("/between")
     public ResponseEntity<List<EscrowDeal>> getBetweenDates(@RequestParam String start, @RequestParam String end) {
         return new ResponseEntity<>(escrowDealService.getBetweenDates(LocalDate.parse(start), LocalDate.parse(end)), HttpStatus.OK);
+    }
+
+    @PatchMapping("/{id}/status")
+    public ResponseEntity<?> updateStatus (@PathVariable UUID id , @RequestParam DealStatus status){
+        String returnedMessage=escrowDealService.updateStatus(id,status);
+        if (returnedMessage.equals(EscrowDealService.statusUpdateMessage))
+            return new ResponseEntity<>(returnedMessage,HttpStatus.OK);
+
+        if (returnedMessage.equals(EscrowDealService.notExistMessage))
+            return new ResponseEntity<>(returnedMessage,HttpStatus.NOT_FOUND);
+        else
+            return new ResponseEntity<>(returnedMessage,HttpStatus.BAD_REQUEST);
     }
 }

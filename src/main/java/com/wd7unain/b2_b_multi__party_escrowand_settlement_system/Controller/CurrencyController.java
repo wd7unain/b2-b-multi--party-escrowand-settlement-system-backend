@@ -32,25 +32,25 @@ public class CurrencyController {
         if (currencyService.findById(id).isPresent())
             return new ResponseEntity<>(currencyService.findById(id),HttpStatus.OK);
         else
-            return new ResponseEntity<>("The currency with that id does not exist",HttpStatus.NOT_FOUND);
+            return new ResponseEntity<>(CurrencyService.NOT_EXIST_CURR_MESSAGE,HttpStatus.NOT_FOUND);
     }
 
     @PutMapping("/update/{id}")
     public ResponseEntity<?> update(@PathVariable UUID id , @RequestBody Currency currency){
         String returnedMessage = currencyService.update(id,currency);
-        if (returnedMessage.equals("Currency updated successfully"))
-            return new ResponseEntity<>(returnedMessage,HttpStatus.OK);
-        else
+        if (returnedMessage.equals(CurrencyService.NOT_EXIST_CURR_MESSAGE))
             return new ResponseEntity<>(returnedMessage,HttpStatus.NOT_FOUND);
+        else
+            return new ResponseEntity<>(returnedMessage,HttpStatus.OK);
     }
 
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<?> delete(@PathVariable UUID id){
         String returnedMessage=currencyService.delete(id);
-        if (returnedMessage.equals("Currency deleted successfully"))
-            return new ResponseEntity<>(returnedMessage,HttpStatus.OK);
-        else
+        if (returnedMessage.equals(CurrencyService.NOT_EXIST_CURR_MESSAGE))
             return new ResponseEntity<>(returnedMessage,HttpStatus.NOT_FOUND);
+        else
+            return new ResponseEntity<>(returnedMessage,HttpStatus.OK);
     }
 
     @GetMapping("/unused")

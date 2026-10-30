@@ -14,6 +14,8 @@ public class CurrencyService {
     @Autowired
     private CurrencyRepository currencyRepo;
 
+    public static final String NOT_EXIST_CURR_MESSAGE = "The currency with that id does not exist";
+
     public String save(Currency currency){
         currencyRepo.save(currency);
         return "Currency saved successfully";
@@ -34,7 +36,7 @@ public class CurrencyService {
             currencyRepo.save(existingCurrency);
             return "Currency updated successfully";
         }else {
-            return "The currency with that id does not exist";
+            return NOT_EXIST_CURR_MESSAGE;
         }
     }
 
@@ -43,7 +45,7 @@ public class CurrencyService {
             currencyRepo.deleteById(id);
             return "Currency deleted successfully";
         }else {
-            return "The currency with that id does not exist";
+            return NOT_EXIST_CURR_MESSAGE;
         }
     }
 

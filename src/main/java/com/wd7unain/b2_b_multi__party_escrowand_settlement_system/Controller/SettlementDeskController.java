@@ -33,25 +33,25 @@ public class SettlementDeskController {
         if (settlementDeskService.findById(id).isPresent())
             return new ResponseEntity<>(settlementDeskService.findById(id),HttpStatus.OK);
         else
-            return new ResponseEntity<>("The settlement desk with that id does not exist" ,HttpStatus.NOT_FOUND);
+            return new ResponseEntity<>(SettlementDeskService.DESK_NOT_EXIST ,HttpStatus.NOT_FOUND);
     }
 
     @PutMapping("/update/{id}")
     public ResponseEntity<?> update(@PathVariable UUID id , @RequestBody SettlementDesk settlementDesk){
         String returnedMessage =settlementDeskService.update(id , settlementDesk);
-        if (returnedMessage.equals("Settlement desk updated successfully"))
-            return new ResponseEntity<>( returnedMessage,HttpStatus.OK);
-        else
+        if (returnedMessage.equals(SettlementDeskService.DESK_NOT_EXIST))
             return new ResponseEntity<>( returnedMessage,HttpStatus.NOT_FOUND);
+        else
+            return new ResponseEntity<>( returnedMessage,HttpStatus.OK);
     }
     
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<?> delete(@PathVariable UUID id){
         String returnedMessage =settlementDeskService.delete(id);
-        if (returnedMessage.equals("Settlement desk deleted successfully"))
-            return new ResponseEntity<>(returnedMessage,HttpStatus.OK);
+        if (returnedMessage.equals(SettlementDeskService.DESK_NOT_EXIST))
+            return new ResponseEntity<>(returnedMessage,HttpStatus.NOT_FOUND);
         else
-            return new ResponseEntity<>( returnedMessage,HttpStatus.NOT_FOUND);
+            return new ResponseEntity<>( returnedMessage,HttpStatus.OK);
     }
 
     @GetMapping("/free")
