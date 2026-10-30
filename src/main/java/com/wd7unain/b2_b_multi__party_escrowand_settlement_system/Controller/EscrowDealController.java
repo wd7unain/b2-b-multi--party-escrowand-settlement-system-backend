@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("api/escrow-deals")
+@RequestMapping("/api/escrow-deals")
 public class EscrowDealController {
     @Autowired
     private EscrowDealService escrowDealService;
@@ -61,7 +61,7 @@ public class EscrowDealController {
     // and right then it throw methodtypemismach exception all this happen before calling the method
 
     @GetMapping("/between")
-    public ResponseEntity<List<EscrowDeal>> getByStatus(@RequestParam String start, @RequestParam String end) {
+    public ResponseEntity<List<EscrowDeal>> getBetweenDates(@RequestParam String start, @RequestParam String end) {
         return new ResponseEntity<>(escrowDealService.getBetweenDates(LocalDate.parse(start), LocalDate.parse(end)), HttpStatus.OK);
     }
 }

@@ -2,6 +2,7 @@ package com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Service;
 
 import com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Domain.Buyer;
 import com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Repository.BuyerRepository;
+import com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Repository.EscrowAgentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -51,5 +52,9 @@ public class BuyerService {
 
     public List<Buyer>findByCompanyName(String companyName){
         return buyerRepo.findByCompanyNameIgnoreCaseOrderByContactPersonAsc(companyName);
+    }
+
+    public List<Buyer> getAgentBuyers(UUID id){
+            return buyerRepo.findAgentBuyers(id);
     }
 }

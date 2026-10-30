@@ -7,10 +7,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("api/currencies")
+@RequestMapping("/api/currencies")
 public class CurrencyController {
     @Autowired
     private CurrencyService currencyService;
@@ -52,4 +53,8 @@ public class CurrencyController {
             return new ResponseEntity<>(returnedMessage,HttpStatus.NOT_FOUND);
     }
 
+    @GetMapping("/unused")
+    public ResponseEntity<List<Currency>> unused(){
+        return new ResponseEntity<>(currencyService.unused(),HttpStatus.OK);
+    }
 }

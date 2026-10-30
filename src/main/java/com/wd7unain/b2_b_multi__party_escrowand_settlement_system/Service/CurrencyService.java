@@ -23,7 +23,7 @@ public class CurrencyService {
         return currencyRepo.findAll();
     }
 
-    public Optional<?> findById(UUID id){
+    public Optional<Currency> findById(UUID id){
             return currencyRepo.findById(id);
     }
 
@@ -45,5 +45,9 @@ public class CurrencyService {
         }else {
             return "The currency with that id does not exist";
         }
+    }
+
+    public List<Currency> unused(){
+        return currencyRepo.findUnusedCurrency();
     }
 }

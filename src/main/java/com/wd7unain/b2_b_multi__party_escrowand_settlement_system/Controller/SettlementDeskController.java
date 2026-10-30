@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("api/settlement-desks")
+@RequestMapping("/api/settlement-desks")
 public class SettlementDeskController {
     @Autowired
     private SettlementDeskService settlementDeskService;
@@ -52,5 +52,10 @@ public class SettlementDeskController {
             return new ResponseEntity<>(returnedMessage,HttpStatus.OK);
         else
             return new ResponseEntity<>( returnedMessage,HttpStatus.NOT_FOUND);
+    }
+
+    @GetMapping("/free")
+    public ResponseEntity<List<SettlementDesk>> freeDesks(){
+        return  new ResponseEntity<>(settlementDeskService.freeDesks(),HttpStatus.OK);
     }
 }

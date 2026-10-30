@@ -7,10 +7,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("api/escrow-agents")
+@RequestMapping("/api/escrow-agents")
 public class EscrowAgentController {
     @Autowired
     private EscrowAgentService escrowAgentService;
@@ -36,7 +37,7 @@ public class EscrowAgentController {
     @PutMapping("/update/{id}")
     public ResponseEntity<?> update(@PathVariable UUID id , @RequestBody EscrowAgent escrowAgent){
         String returnedMessage =escrowAgentService.update(id , escrowAgent);
-        if (returnedMessage.equals("Escrow egent updated successfully"))
+        if (returnedMessage.equals("Escrow agent updated successfully"))
             return new ResponseEntity<>( returnedMessage,HttpStatus.OK);
         else
             return new ResponseEntity<>( returnedMessage,HttpStatus.NOT_FOUND);
@@ -45,9 +46,15 @@ public class EscrowAgentController {
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<?> delete(@PathVariable UUID id){
         String returnedMessage =escrowAgentService.delete(id);
-        if (returnedMessage.equals("Escrow egent deleted successfully"))
+        if (returnedMessage.equals("Escrow agent deleted successfully"))
             return new ResponseEntity<>(returnedMessage,HttpStatus.OK);
         else
             return new ResponseEntity<>( returnedMessage,HttpStatus.NOT_FOUND);
     }
+
+    @GetMapping("/by-currency")
+    public ResponseEntity<List<EscrowAgent>> getByCurrency(@RequestParam String name){
+        return new ResponseEntity<>(escrowAgentService.getByCurrency(name),HttpStatus.OK);
+    }
+
 }

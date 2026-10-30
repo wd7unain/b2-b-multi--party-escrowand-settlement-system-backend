@@ -1,5 +1,6 @@
 package com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Service;
 
+import com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Domain.EscrowAgent;
 import com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Domain.SettlementDesk;
 import com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Repository.SettlementDeskRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -44,7 +45,11 @@ public class SettlementDeskService {
            return "Settlement desk deleted successfully";
        }
        else
-           return "The Settlement Desk with that id does not exist";
+           return "The settlement Desk with that id does not exist";
+   }
+
+   public List<SettlementDesk> freeDesks(){
+       return settlementDeskRepo.findFreeDesk();
    }
 
 }
