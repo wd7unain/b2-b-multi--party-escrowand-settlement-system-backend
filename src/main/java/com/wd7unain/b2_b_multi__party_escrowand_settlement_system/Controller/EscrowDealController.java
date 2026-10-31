@@ -57,6 +57,9 @@ public class EscrowDealController {
         String returnedMessage = escrowDealService.delete(id);
         if (returnedMessage.equals(EscrowDealService.notExistMessage))
             return new ResponseEntity<>(returnedMessage, HttpStatus.NOT_FOUND);
+
+        if (returnedMessage.equals(EscrowDealService.HAS_PAYOUT))
+            return new ResponseEntity<>(returnedMessage, HttpStatus.CONFLICT);
         else
             return new ResponseEntity<>(returnedMessage, HttpStatus.OK);
     }

@@ -16,5 +16,6 @@ public interface EscrowDealRepository extends JpaRepository<EscrowDeal, UUID> {
 
     List<EscrowDeal> findByDealDateBetweenOrderByDealDateAsc(LocalDate start, LocalDate end);
 
-    Boolean existsByEscrowAgentAndDealDateAndStatusNot(EscrowAgent escrowAgent , LocalDate dealDate , DealStatus dealStatus);
+    boolean existsByEscrowAgentAndDealDateAndStatusNot(EscrowAgent escrowAgent , LocalDate dealDate , DealStatus dealStatus);
+
 }

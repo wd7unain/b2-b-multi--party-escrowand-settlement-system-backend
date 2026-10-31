@@ -3,6 +3,7 @@ package com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Service;
 import com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Domain.DealStatus;
 import com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Domain.EscrowDeal;
 import com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Repository.EscrowDealRepository;
+import com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Repository.PayoutRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -15,10 +16,14 @@ import java.util.UUID;
 public class EscrowDealService {
     @Autowired
     private EscrowDealRepository escrowDealRepo;
+    @Autowired
+    private PayoutRepository payoutRepo ;
 
     public static final String notExistMessage ="The escrow deal with that id does not exist"; //404 not found
     public static final String pastMessage ="Escrow deal date cannot be in the past"; //400 bad req
     public static final String agentNotAvailable ="Escrow agent already settles a deal on that date"; //409 coflict
+
+    public static final String HAS_PAYOUT ="That escrow deal has payouts, delete them first" ;
 
     public String save(EscrowDeal escrowDeal){
         if (escrowDeal.getDealDate().isBefore(LocalDate.now()))
@@ -53,6 +58,8 @@ public class EscrowDealService {
     }
 
     public String delete (UUID id){
+        if (payoutRepo.existsByEscrowDeal_Id(id))
+            return HAS_PAYOUT;
         if (escrowDealRepo.existsById(id)) {
             escrowDealRepo.deleteById(id);
             return "Escrow deal deleted successfully";
@@ -81,13 +88,13 @@ public class EscrowDealService {
         DealStatus currentStatus =deal.getStatus();
         String returnedMessage = "Cannot change status from "+currentStatus+" to "+ newStatus;
 
-        if (currentStatus.equals(DealStatus.SETTLED) || currentStatus.equals(DealStatus.REFUNDED))
+        if (currentStatus == DealStatus.SETTLED || currentStatus == DealStatus.REFUNDED)
             return returnedMessage;
 
-        if (currentStatus.equals(DealStatus.INITIATED) &!(newStatus.equals(DealStatus.REFUNDED) || newStatus.equals(DealStatus.FUNDED)))
+        if (currentStatus == DealStatus.INITIATED &&!(newStatus == DealStatus.REFUNDED || newStatus == DealStatus.FUNDED))
             return  returnedMessage;
 
-        if (currentStatus.equals(DealStatus.FUNDED) &!(newStatus.equals(DealStatus.SETTLED) || newStatus.equals(DealStatus.REFUNDED)))
+        if (currentStatus == DealStatus.FUNDED &&!(newStatus == DealStatus.SETTLED || newStatus == DealStatus.REFUNDED))
             return returnedMessage;
 
         deal.setStatus(newStatus);

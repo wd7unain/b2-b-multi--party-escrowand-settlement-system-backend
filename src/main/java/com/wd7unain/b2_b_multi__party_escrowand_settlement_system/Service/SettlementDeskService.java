@@ -15,7 +15,7 @@ public class SettlementDeskService {
    @Autowired
     private SettlementDeskRepository settlementDeskRepo;
 
-   public static final String DESK_NOT_EXIST="The settlement Desk with that id does not exist";
+   public static final String DESK_NOT_EXIST="The settlement desk with that id does not exist";
 
    public String save(SettlementDesk settlementDesk){
        settlementDeskRepo.save(settlementDesk);

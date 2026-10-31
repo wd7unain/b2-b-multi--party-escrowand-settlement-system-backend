@@ -67,7 +67,7 @@ public class BuyerController {
         if(escrowAgentService.findById(id).isPresent())
             return new ResponseEntity<>(buyerService.getAgentBuyers(id),HttpStatus.OK);
         else
-            return new ResponseEntity<>(BuyerService.BUYER_NOT_EXIST,HttpStatus.NOT_FOUND);
+            return new ResponseEntity<>(EscrowAgentService.NOT_EXIST_MESSAGE,HttpStatus.NOT_FOUND);
     }
     
 }

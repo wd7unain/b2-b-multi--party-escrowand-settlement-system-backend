@@ -65,7 +65,7 @@ public class EscrowAgentController {
 
         if (returnedMessage.equals(EscrowAgentService.CurrencyAdded)) {
             return new ResponseEntity<>(returnedMessage, HttpStatus.OK);
-        }else if (returnedMessage.equals(CurrencyService.NOT_EXIST_CURR_MESSAGE)) {
+        }else if (returnedMessage.equals(EscrowAgentService.DNOT_EXIST_CURR)) {
             return new ResponseEntity<>(returnedMessage, HttpStatus.NOT_FOUND);
         }else if (returnedMessage.equals(EscrowAgentService.NOT_EXIST_MESSAGE)) {
             return new ResponseEntity<>(returnedMessage, HttpStatus.NOT_FOUND);
@@ -80,7 +80,7 @@ public class EscrowAgentController {
         if (returnedMessage.equals(EscrowAgentService.NOT_EXIST_MESSAGE))
             return new ResponseEntity<>(returnedMessage, HttpStatus.NOT_FOUND);
 
-        if (returnedMessage.equals(SettlementDeskService.DESK_NOT_EXIST))
+        if (returnedMessage.equals(EscrowAgentService.DESK_NUMBER_NOT_EXIST))
             return new ResponseEntity<>(returnedMessage, HttpStatus.NOT_FOUND);
 
         if (returnedMessage.equals(EscrowAgentService.TAKEN_DESK))

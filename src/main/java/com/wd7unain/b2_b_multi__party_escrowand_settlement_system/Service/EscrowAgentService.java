@@ -1,6 +1,5 @@
 package com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Service;
 
-import com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Domain.Buyer;
 import com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Domain.Currency;
 import com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Domain.EscrowAgent;
 import com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Domain.SettlementDesk;
@@ -25,7 +24,9 @@ public class EscrowAgentService {
 
     public static final String NOT_EXIST_MESSAGE ="The escrow agent with that id does not exist";
     public static final String CurrencyAdded = "Currency added to the escrow agent";
+    public static final String DNOT_EXIST_CURR = "That currency does not exist";
     public static final String TAKEN_DESK ="That settlement desk is taken by another escrow agent";
+    public static final String DESK_NUMBER_NOT_EXIST="The settlement desk with that deskNumber does not exist";
 
     public String save(EscrowAgent escrowAgent){
         escrowAgentRepo.save(escrowAgent);
@@ -46,7 +47,6 @@ public class EscrowAgentService {
             existEscrowAgent.setFirstName(newEscrowAgent.getFirstName());
             existEscrowAgent.setLastName(newEscrowAgent.getLastName());
             existEscrowAgent.setEmail(newEscrowAgent.getEmail());
-            existEscrowAgent.setSettlementDesk(newEscrowAgent.getSettlementDesk());
             escrowAgentRepo.save(existEscrowAgent);
             return "Escrow agent updated successfully";
         }
@@ -74,7 +74,7 @@ public class EscrowAgentService {
         Optional<Currency> currencyOpt = currencyRepo.findById(currencyId);
 
         if(currencyOpt.isEmpty())
-            return CurrencyService.NOT_EXIST_CURR_MESSAGE;
+            return DNOT_EXIST_CURR;
 
         EscrowAgent agent = agentOpt.get();
         Currency currency = currencyOpt.get();
@@ -95,7 +95,7 @@ public class EscrowAgentService {
 
         Optional<SettlementDesk> deskOpt =settlementDeskRepo.findByDeskNumber(deskNumber);
         if (deskOpt.isEmpty())
-            return SettlementDeskService.DESK_NOT_EXIST;
+            return DESK_NUMBER_NOT_EXIST;
 
         if (escrowAgentRepo.existsBySettlementDesk_DeskNumber(deskNumber))
             return TAKEN_DESK;
