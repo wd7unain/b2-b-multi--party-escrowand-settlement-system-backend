@@ -6,6 +6,7 @@ import com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Repository.Esc
 import com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Repository.PayoutRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -100,6 +101,16 @@ public class EscrowDealService {
         deal.setStatus(newStatus);
         escrowDealRepo.save(deal);
         return statusUpdateMessage;
+    }
+
+    public List<Object[]> countDealsByStatus (){
+        return escrowDealRepo.countDealsByStatus();
+    }
+
+    @Transactional
+    public String updateAbsentAgentDeal(UUID id , LocalDate dealDate ){
+        long updatedRow =escrowDealRepo.updateAbsentAgentDeals(id,dealDate,DealStatus.REFUNDED,DealStatus.SETTLED);
+        return updatedRow +" escrow deals cancelled" ;
     }
 }
 

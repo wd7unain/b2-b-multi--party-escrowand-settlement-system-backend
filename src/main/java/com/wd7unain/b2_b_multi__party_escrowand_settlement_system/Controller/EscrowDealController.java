@@ -87,4 +87,15 @@ public class EscrowDealController {
         else
             return new ResponseEntity<>(returnedMessage,HttpStatus.BAD_REQUEST);
     }
+
+    @GetMapping("/stats/by-status")
+    public List<Object[]> countDeals(){
+        return escrowDealService.countDealsByStatus();
+    }
+
+    @PatchMapping("/cancel-day")
+    public String updateAbsentAgentDeals(@RequestParam UUID escrowAgentId , @RequestParam String date){
+        LocalDate parsedDealDate =LocalDate.parse(date);
+        return escrowDealService.updateAbsentAgentDeal(escrowAgentId,parsedDealDate);
+    }
 }
