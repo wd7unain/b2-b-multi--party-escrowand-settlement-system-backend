@@ -297,7 +297,7 @@
         "method": "PATCH",
         "header": [],
         "url": {
-          "raw": "http://localhost:8080/api/escrow-agents/9f1316d4-ae6d-48c9-98a9-25b10678f6c2/settlement-desk?deskNumber=5",
+          "raw": "http://localhost:8080/api/escrow-agents/9f1316d4-ae6d-48c9-98a9-25b10678f6c2/settlement-desk?deskNumber=4",
           "protocol": "http",
           "host": [
             "localhost"
@@ -312,7 +312,7 @@
           "query": [
             {
               "key": "deskNumber",
-              "value": "5"
+              "value": "4"
             }
           ]
         }
