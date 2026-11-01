@@ -29,7 +29,7 @@ public class PayoutController {
         return new ResponseEntity<>(returnedMessage, HttpStatus.CREATED);
     }
 
-    @GetMapping("/buyers/{tinNumber}")
+    @GetMapping("/buyer/{tinNumber}")
     public List<Payout> getByBuyer(@PathVariable String tinNumber){
         return payoutService.getByBuyer(tinNumber);
     }

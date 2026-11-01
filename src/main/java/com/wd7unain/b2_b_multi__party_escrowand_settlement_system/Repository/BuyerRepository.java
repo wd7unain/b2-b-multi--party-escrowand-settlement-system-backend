@@ -12,7 +12,6 @@ import java.util.UUID;
 
 @Repository
 public interface BuyerRepository extends JpaRepository<Buyer, UUID> {
-
     List<Buyer> findByCompanyNameIgnoreCaseOrderByContactPersonAsc(String companyName);
 
     @Query("select distinct d.buyer from EscrowDeal d where d.escrowAgent.id = :id")

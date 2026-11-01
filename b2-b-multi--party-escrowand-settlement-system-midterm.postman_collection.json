@@ -1,0 +1,469 @@
+{
+  "info": {
+    "_postman_id": "796237eb-7a68-49ab-a926-d7b5cac11e96",
+    "name": "b2-b-multi--party-escrowand-settlement-system-midterm",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58408610",
+    "_collection_link": "https://go.postman.co/collection/58408610-796237eb-7a68-49ab-a926-d7b5cac11e96?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "A2",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/escrow-deals/df7424b7-7bbf-43f0-a6bd-25436daffd46",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "escrow-deals",
+            "df7424b7-7bbf-43f0-a6bd-25436daffd46"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "B1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/buyers/by-company-name?companyName=Nile Traders",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "buyers",
+            "by-company-name"
+          ],
+          "query": [
+            {
+              "key": "companyName",
+              "value": "Nile Traders"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "B2",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/escrow-deals/by-status?status=INITIATED",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "escrow-deals",
+            "by-status"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "INITIATED"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "B3",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/escrow-deals/between?start=2026-10-01&end=2026-10-31",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "escrow-deals",
+            "between"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "2026-10-01"
+            },
+            {
+              "key": "end",
+              "value": "2026-10-31"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "C1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/escrow-agents/by-currency?name=usd",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "escrow-agents",
+            "by-currency"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "usd"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "C2",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/settlement-desks/free",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "settlement-desks",
+            "free"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "C3",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/currencies/unused",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "currencies",
+            "unused"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "C4",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/buyers/of-escrow-agent/92f0eb17-1b58-44bf-98b3-b1ea25a8c2b6",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "buyers",
+            "of-escrow-agent",
+            "92f0eb17-1b58-44bf-98b3-b1ea25a8c2b6"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "D1",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"dealDate\": \"2026-11-10\",\r\n    \"status\": \"INITIATED\",\r\n    \"sellerName\": \"Global LogisticsSSSSSSSSSSS\",\r\n    \"amount\": 12000.0,\r\n    \"buyer\": {\r\n        \"id\": \"38551c3c-f8bb-46b9-8612-34293346cd06\"\r\n    },\r\n    \"escrowAgent\": {\r\n        \"id\": \"bc3d2b61-97fc-4f9c-b966-1a46fce8c636\"\r\n    }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/escrow-deals/save",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "escrow-deals",
+            "save"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "D2",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/escrow-deals/60871784-ce2f-4a18-a80b-caa5f3390314/status?status=SETTLED",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "escrow-deals",
+            "60871784-ce2f-4a18-a80b-caa5f3390314",
+            "status"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "FUNDED",
+              "disabled": true
+            },
+            {
+              "key": "status",
+              "value": "SETTLED",
+              "description": "can't from initiated"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "D3",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/escrow-agents/9f1316d4-ae6d-48c9-98a9-25b10678f6c2/currencies/a6e2be44-d119-4b64-a8f8-76676e451d78",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "escrow-agents",
+            "9f1316d4-ae6d-48c9-98a9-25b10678f6c2",
+            "currencies",
+            "a6e2be44-d119-4b64-a8f8-76676e451d78"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "D4",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/escrow-agents/9f1316d4-ae6d-48c9-98a9-25b10678f6c2/settlement-desk?deskNumber=5",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "escrow-agents",
+            "9f1316d4-ae6d-48c9-98a9-25b10678f6c2",
+            "settlement-desk"
+          ],
+          "query": [
+            {
+              "key": "deskNumber",
+              "value": "5"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "E1",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"partyName\": \"Seller\", \r\n    \"reference\": \"BK-TRF-2026-0098\",\r\n    \"amount\":5000000\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/payouts/save?escrowDealId=df7424b7-7bbf-43f0-a6bd-25436daffd46",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "payouts",
+            "save"
+          ],
+          "query": [
+            {
+              "key": "escrowDealId",
+              "value": "df7424b7-7bbf-43f0-a6bd-25436daffd46",
+              "description": "200"
+            },
+            {
+              "key": "escrowDealId",
+              "value": "df7424b7-7bbf-43f0-a6bd-25436daffd4",
+              "description": "404 deal not found",
+              "disabled": true
+            },
+            {
+              "key": "escrowDealId",
+              "value": "9fc7dd90-6113-453c-bf68-e21985aa0d43",
+              "description": "400 deal isn't settled",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "E2",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/payouts/buyer/201234599",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "payouts",
+            "buyer",
+            "201234599"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "E3",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/payouts/delete/55c19e36-650a-497b-88a3-f4f85b8ec31a",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "payouts",
+            "delete",
+            "55c19e36-650a-497b-88a3-f4f85b8ec31a"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "F1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/escrow-deals/stats/by-status",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "escrow-deals",
+            "stats",
+            "by-status"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "F2",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/escrow-deals/cancel-day?escrowAgentId=bc3d2b61-97fc-4f9c-b966-1a46fce8c636&date=2026-10-20",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "escrow-deals",
+            "cancel-day"
+          ],
+          "query": [
+            {
+              "key": "escrowAgentId",
+              "value": "bc3d2b61-97fc-4f9c-b966-1a46fce8c636"
+            },
+            {
+              "key": "date",
+              "value": "2026-10-20"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
