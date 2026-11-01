@@ -27,4 +27,6 @@ public interface EscrowDealRepository extends JpaRepository<EscrowDeal, UUID> {
     @Modifying
     @Query("update EscrowDeal e set e.status= :refunded  where e.status != :settled and e.dealDate =:dealDate and e.escrowAgent.id =:agentId")
     int updateAbsentAgentDeals(@Param("agentId") UUID agentId , @Param("dealDate") LocalDate dealDate , @Param("refunded")DealStatus statusR ,@Param("settled")DealStatus statusS);
+
+    Long countByDealDate(LocalDate now);
 }

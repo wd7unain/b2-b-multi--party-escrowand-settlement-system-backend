@@ -5,6 +5,8 @@ import com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Domain.EscrowD
 import com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Repository.EscrowDealRepository;
 import com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Repository.PayoutRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -111,6 +113,10 @@ public class EscrowDealService {
     public String updateAbsentAgentDeal(UUID id , LocalDate dealDate ){
         long updatedRow =escrowDealRepo.updateAbsentAgentDeals(id,dealDate,DealStatus.REFUNDED,DealStatus.SETTLED);
         return updatedRow +" escrow deals cancelled" ;
+    }
+
+    public Page<EscrowDeal> dealsPage(Pageable pageable){
+        return  escrowDealRepo.findAll(pageable);
     }
 }
 

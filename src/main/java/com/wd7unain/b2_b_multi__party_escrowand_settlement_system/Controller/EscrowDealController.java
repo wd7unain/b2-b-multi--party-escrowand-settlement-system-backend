@@ -4,6 +4,10 @@ import com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Domain.DealSta
 import com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Domain.EscrowDeal;
 import com.wd7unain.b2_b_multi__party_escrowand_settlement_system.Service.EscrowDealService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -97,5 +101,11 @@ public class EscrowDealController {
     public String updateAbsentAgentDeals(@RequestParam UUID escrowAgentId , @RequestParam String date){
         LocalDate parsedDealDate =LocalDate.parse(date);
         return escrowDealService.updateAbsentAgentDeal(escrowAgentId,parsedDealDate);
+    }
+
+    @GetMapping("page")
+    public Page<EscrowDeal> page (@RequestParam int page , @RequestParam int size ,  Sort sort){
+        Pageable pageable = PageRequest.of(page,size,sort);
+        return escrowDealService.dealsPage(pageable);
     }
 }
